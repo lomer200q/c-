@@ -1,0 +1,33 @@
+#include <iostream>
+#include <cmath>
+#include <iomanip>
+
+using namespace std;
+
+int main() {
+    double a, b, h;
+    cout << "Vvedit pochatok vidrizka a, kinets b ta krok h: ";
+    cin >> a >> b >> h;
+
+    cout << "-----------------------\n";
+    cout << ":    X    :     Y     :\n";
+    cout << "-----------------------\n";
+    cout << fixed << setprecision(3);
+
+    double x = a;
+    while (x <= b + 1e-9) {
+        if (fabs(x - 4.0) < 1e-9) {
+            cout << "-----------------------\n";
+            cout << "Znachennia x = " << x << " ne nalezhyt ODZ! Vyvedennia prypyneno.\n";
+            return 0;
+        }
+
+        double y = 1.0 / pow(x - 4.0, 2) + 6.0;
+        cout << ": " << setw(7) << x << " : " << setw(9) << y << " :\n";
+
+        x += h;
+    }
+
+    cout << "-----------------------\n";
+    return 0;
+}
