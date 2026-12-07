@@ -1,0 +1,32 @@
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+#include <iomanip>
+
+using namespace std;
+
+int main() {
+    srand(time(0));
+    const int m = 5, n = 7;
+    int arr[m][n];
+
+    cout << "Masyv 5x7:\n";
+    for (int i = 0; i < m; i++) {
+        for (int j = 0; j < n; j++) {
+            arr[i][j] = rand() % 31 - 10;
+            cout << setw(4) << arr[i][j];
+        }
+        cout << endl;
+    }
+
+    cout << "\nSuma elementiv kozhnoho ryadka:\n";
+    for (int i = 0; i < m; i++) {
+        int sum = 0;
+        for (int j = 0; j < n; j++) {
+            sum += arr[i][j];
+        }
+        cout << "Ryadok " << i + 1 << ": " << sum << endl;
+    }
+
+    return 0;
+}
