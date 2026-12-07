@@ -1,0 +1,40 @@
+#include <iostream>
+
+using namespace std;
+
+struct Date {
+    int hours = 0;
+    int minutes = 0;
+};
+
+int main() {
+    Date start, end;
+
+    cout << "Vvedit chas pochatku (hodyny khvylyny): ";
+    cin >> start.hours >> start.minutes;
+
+    cout << "Vvedit chas zavershennia (hodyny khvylyny): ";
+    cin >> end.hours >> end.minutes;
+
+    if (start.hours < 0 || start.hours >= 24 || start.minutes < 0 || start.minutes >= 60 ||
+        end.hours < 0 || end.hours >= 24 || end.minutes < 0 || end.minutes >= 60) {
+        cout << "Nekorektni vkhidni dani!" << endl;
+        return 0;
+    }
+
+    int startTotal = start.hours * 60 + start.minutes;
+    int endTotal = end.hours * 60 + end.minutes;
+
+    if (endTotal < startTotal) {
+        endTotal += 24 * 60; // перехід через північ на наступну добу
+    }
+
+    int diff = endTotal - startTotal;
+
+    Date duration;
+    duration.hours = diff / 60;
+    duration.minutes = diff % 60;
+
+    cout << duration.hours << ":" << duration.minutes << endl;
+    return 0;
+}
