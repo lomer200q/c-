@@ -1,0 +1,49 @@
+#include <iostream>
+
+using namespace std;
+
+int main() {
+    const int m = 12;
+    int arr[m];
+
+    cout << "Vvedit 12 tsilykh chysel:\n";
+    for (int i = 0; i < m; i++) {
+        cin >> arr[i];
+    }
+
+    // Сортування за зростанням
+    for (int i = 0; i < m - 1; i++) {
+        for (int j = 0; j < m - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+
+    cout << "Za zrostanniam: ";
+    for (int i = 0; i < m; i++) {
+        cout << arr[i] << " ";
+    }
+    cout << endl;
+
+    // Сортування за спаданням
+    for (int i = 0; i < m - 1; i++) {
+        for (int j = 0; j < m - i - 1; j++) {
+            if (arr[j] < arr[j + 1]) {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+
+    cout << "Za spadanniam: ";
+    for (int i = 0; i < m; i++) {
+        cout << arr[i] << " ";
+    }
+    cout << endl;
+
+    return 0;
+}
