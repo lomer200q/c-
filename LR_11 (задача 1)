@@ -1,0 +1,30 @@
+#include <iostream>
+
+using namespace std;
+
+struct Date {
+    int hours = 0;
+    int minutes = 0;
+};
+
+int main() {
+    Date time;
+    int elapsedMinutes;
+
+    cout << "Vvedit hodyny, khvylyny ta chas u khvylynakh: ";
+    cin >> time.hours >> time.minutes >> elapsedMinutes;
+
+    if (time.hours < 0 || time.hours >= 24 || time.minutes < 0 || time.minutes >= 60 || elapsedMinutes < 0) {
+        cout << "Nekorektni vkhidni dani!" << endl;
+        return 0;
+    }
+
+    int totalMinutes = time.hours * 60 + time.minutes + elapsedMinutes;
+
+    Date result;
+    result.hours = (totalMinutes / 60) % 24;
+    result.minutes = totalMinutes % 60;
+
+    cout << result.hours << ":" << result.minutes << endl;
+    return 0;
+}
