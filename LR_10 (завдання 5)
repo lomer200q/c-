@@ -1,0 +1,39 @@
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+#include <iomanip>
+
+using namespace std;
+
+int main() {
+    srand(time(0));
+    const int m = 3, n = 4;
+    int arr[m][n];
+
+    cout << "Masyv 3x4:\n";
+    for (int i = 0; i < m; i++) {
+        for (int j = 0; j < n; j++) {
+            arr[i][j] = rand() % 31 - 10;
+            cout << setw(4) << arr[i][j];
+        }
+        cout << endl;
+    }
+
+    int maxVal = arr[0][0];
+    int maxRow = 0, maxCol = 0;
+
+    for (int i = 0; i < m; i++) {
+        for (int j = 0; j < n; j++) {
+            if (arr[i][j] > maxVal) {
+                maxVal = arr[i][j];
+                maxRow = i;
+                maxCol = j;
+            }
+        }
+    }
+
+    cout << "\nMaksymalnyi element: " << maxVal << endl;
+    cout << "Nomer (ryadok, stovpchyk): [" << maxRow + 1 << ", " << maxCol + 1 << "]" << endl;
+
+    return 0;
+}
