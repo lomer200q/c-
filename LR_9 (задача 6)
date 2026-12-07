@@ -1,0 +1,34 @@
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+
+using namespace std;
+
+int main() {
+    srand(time(0));
+    const int n = 10;
+    int arr[n];
+
+    cout << "Zhenerovanyi masyv: ";
+    for (int i = 0; i < n; i++) {
+        arr[i] = rand() % 7 - 3; // случайные числа от -3 до 3
+        cout << arr[i] << " ";
+    }
+    cout << endl;
+
+    int zeroPos = -1;
+    for (int i = 0; i < n; i++) {
+        if (arr[i] == 0) {
+            zeroPos = i + 1; // порядковый номер (считая с 1)
+            break;
+        }
+    }
+
+    if (zeroPos != -1) {
+        cout << "Nomer pershoho nulovoho elementa: " << zeroPos << endl;
+    } else {
+        cout << "Masyv ne mistyt nulovykh elementiv." << endl;
+    }
+
+    return 0;
+}
